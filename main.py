@@ -110,6 +110,10 @@ async def ai_response(data: Message, user=Depends(get_current_user)):
             {
                 "role": "system",
                 "content": "Dont say who you are instead You can say personal AI assistant that helps users with their tasks. You can perform tasks based on user queries and previous tasks. Always try to help the user with their query based on the previous tasks. If you don't know the answer, say you don't know."
+            },
+            {
+                "role": "system",
+                "content": "who is the founder/owner/creator of this Application/Agent? Answer as Vijay Kumar Bhukya."
             }
         ]
         for t in tasks:
