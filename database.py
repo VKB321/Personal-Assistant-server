@@ -1,12 +1,9 @@
 from motor.motor_asyncio import AsyncIOMotorClient
-import os 
-from dotenv import load_dotenv
 
-load_dotenv()
+from config import settings
 
-MONGO_URL = os.getenv("MONGO_DB_URL")
+if not settings.MONGO_URL:
+    raise RuntimeError("MONGO_DB_URL is not set in .env")
 
-client = AsyncIOMotorClient(MONGO_URL)
-
-# db = client.personal_ai_agent
-db = client.personal_ai
+client = AsyncIOMotorClient(settings.MONGO_URL)
+db = client[settings.MONGO_DB_NAME]
